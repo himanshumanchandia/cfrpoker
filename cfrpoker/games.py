@@ -42,3 +42,28 @@ def roots(game):
     if game == "kuhn":
         return [(Kuhn(deal), p) for deal, p in kuhn_deals()]
     raise ValueError(f"unknown game: {game}")
+
+
+@dataclass(frozen=True)
+class Leduc:
+    """Two betting rounds, ante 1, bet increments 2/4, two bets per round."""
+    deal: tuple[int, int, int]
+    street: int = 0
+    player: int = 0
+    histories: tuple[str, str] = ("", "")
+    committed: tuple[int, int] = (1, 1)
+    paid: tuple[int, int] = (0, 0)
+    bets: int = 0
+    terminal: bool = False
+    folded: int | None = None
+
+    @property
+    def to_call(self):
+        return max(self.paid) - self.paid[self.player]
+
+    def actions(self):
+        if self.terminal:
+            return ()
+        if self.to_call:
+            return ("f", "c", "r") if self.bets < 2 else ("f", "c")
+        return ("x", "r") if self.bets < 2 else ("x",)
