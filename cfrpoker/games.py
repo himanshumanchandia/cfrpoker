@@ -1,5 +1,5 @@
 """Immutable game states with player-zero net-chip utilities."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from .deals import kuhn_deals, leduc_deals
 
 
@@ -67,3 +67,27 @@ class Leduc:
         if self.to_call:
             return ("f", "c", "r") if self.bets < 2 else ("f", "c")
         return ("x", "r") if self.bets < 2 else ("x",)
+
+    def step(self, action):
+        if action not in self.actions():
+            raise ValueError("illegal Leduc action")
+        player = self.player
+        histories = list(self.histories)
+        histories[self.street] += action
+        history = histories[self.street]
+        if action == "f":
+            return replace(self, histories=tuple(histories), terminal=True, folded=player)
+        contribution = self.to_call if action in ("c", "r") else 0
+        if action == "r":
+            contribution += (2, 4)[self.street]
+        committed, paid = list(self.committed), list(self.paid)
+        committed[player] += contribution
+        paid[player] += contribution
+        state = replace(self, player=1-player, histories=tuple(histories),
+                        committed=tuple(committed), paid=tuple(paid),
+                        bets=self.bets + int(action == "r"))
+        if action == "c" or history.endswith("xx"):
+            if self.street == 1:
+                return replace(state, terminal=True)
+            return replace(state, street=1, player=0, paid=(0, 0), bets=0)
+        return state
