@@ -91,3 +91,16 @@ class Leduc:
                 return replace(state, terminal=True)
             return replace(state, street=1, player=0, paid=(0, 0), bets=0)
         return state
+
+    def utility(self):
+        if not self.terminal:
+            raise ValueError("utility requires a terminal state")
+        if self.folded is not None:
+            winner = 1 - self.folded
+        else:
+            a, b, board = self.deal
+            first, second = (a == board, a), (b == board, b)
+            if first == second:
+                return (self.committed[1] - self.committed[0]) / 2
+            winner = 0 if first > second else 1
+        return float(self.committed[1] if winner == 0 else -self.committed[0])

@@ -30,3 +30,20 @@ class LeducTests(unittest.TestCase):
         s = Leduc((0, 1, 2)).step("x").step("x")
         self.assertEqual(s.street, 1)
         self.assertTrue(s.step("x").step("x").terminal)
+
+    def test_showdown_pair_beats_high_card(self):
+        s = Leduc((0, 2, 0))
+        for a in "xxxx":
+            s = s.step(a)
+        self.assertEqual(s.utility(), 1)
+
+    def test_raise_fold_chip_accounting(self):
+        self.assertEqual(Leduc((0, 2, 1)).step("r").step("f").utility(), 1)
+        s = Leduc((0, 2, 1)).step("r").step("c").step("r").step("c")
+        self.assertEqual(s.utility(), -7)
+
+    def test_tie(self):
+        s = Leduc((1, 1, 0))
+        for a in "xxxx":
+            s = s.step(a)
+        self.assertEqual(s.utility(), 0)
