@@ -41,6 +41,8 @@ class Kuhn:
 def roots(game):
     if game == "kuhn":
         return [(Kuhn(deal), p) for deal, p in kuhn_deals()]
+    if game == "leduc":
+        return [(Leduc(deal), p) for deal, p in leduc_deals()]
     raise ValueError(f"unknown game: {game}")
 
 
@@ -104,3 +106,7 @@ class Leduc:
                 return (self.committed[1] - self.committed[0]) / 2
             winner = 0 if first > second else 1
         return float(self.committed[1] if winner == 0 else -self.committed[0])
+
+    def infoset(self):
+        board = self.deal[2] if self.street else "-"
+        return f"L:{self.player}:{self.deal[self.player]}:{board}:{self.histories[0]}/{self.histories[1]}"

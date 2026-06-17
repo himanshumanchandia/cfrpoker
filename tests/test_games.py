@@ -47,3 +47,8 @@ class LeducTests(unittest.TestCase):
         for a in "xxxx":
             s = s.step(a)
         self.assertEqual(s.utility(), 0)
+
+    def test_information_hides_private_and_unrevealed_cards(self):
+        a, b = Leduc((0, 1, 2)), Leduc((0, 2, 1))
+        self.assertEqual(a.infoset(), b.infoset())
+        self.assertNotEqual(a.step("x").step("x").infoset(), b.step("x").step("x").infoset())
