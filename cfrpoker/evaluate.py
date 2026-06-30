@@ -59,3 +59,10 @@ def best_response(tree, policy, player):
         utility[ids] = (utility[children] * response[infos] * valid).sum(axis=1)
     payoff = sign * np.dot(tree.chance[tree.roots], utility[tree.roots])
     return float(payoff), response
+
+
+def exploitability(tree, policy):
+    """Half the sum of both players' best-response gains (chips per hand)."""
+    a, _ = best_response(tree, policy, 0)
+    b, _ = best_response(tree, policy, 1)
+    return max(0.0, (a + b) / 2)
