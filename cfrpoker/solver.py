@@ -6,7 +6,13 @@ from .evaluate import reaches, values
 
 
 class Solver:
-    def __init__(self, game="leduc"):
+    def __init__(self, game="leduc", algorithm="cfr", average_delay=0):
+        if algorithm not in ("cfr", "cfr+"):
+            raise ValueError("algorithm must be cfr or cfr+")
+        if type(average_delay) is not int or average_delay < 0:
+            raise ValueError("average_delay must be nonnegative integer")
+        self.algorithm = algorithm
+        self.average_delay = average_delay
         self.tree = GameTree(game)
         self.regret = np.zeros(self.tree.mask.shape)
         self.strategy_sum = np.zeros_like(self.regret)
@@ -36,7 +42,13 @@ class Solver:
         return changes
 
     def step(self):
-        self.regret += self._pass(self.current_strategy())
+        if self.algorithm == "cfr":
+            self.regret += self._pass(self.current_strategy())
+        else:
+            weight = max(0, self.iterations + 1 - self.average_delay)
+            for player in (0, 1):
+                self.regret += self._pass(self.current_strategy(), player, weight)
+                np.maximum(self.regret, 0, out=self.regret)
         self.iterations += 1
 
     def train(self, iterations):
