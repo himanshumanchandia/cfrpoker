@@ -25,3 +25,15 @@ class SolverTests(unittest.TestCase):
         a.train(25)
         b.train(40)
         np.testing.assert_array_equal(a.average_strategy(), b.average_strategy())
+
+    def test_leduc_cfr_plus_regression(self):
+        solver = Solver("leduc", "cfr+")
+        p = solver.train(600)
+        self.assertLess(exploitability(solver.tree, p), 0.002)
+        self.assertAlmostEqual(expected_value(solver.tree, p), -0.0856, delta=0.002)
+
+    def test_invalid_iterations(self):
+        solver = Solver("kuhn")
+        for invalid in (-1, 1.2, True):
+            with self.assertRaises(ValueError):
+                solver.train(invalid)
