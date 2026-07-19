@@ -31,3 +31,33 @@ def simulate(tree, policy, hands=1000, seed=42):
             state = state.step(choose_action(state, tree, policy, rng))
         payoffs.append(state.utility())
     return np.asarray(payoffs)
+
+
+def play_human(tree, policy, seat=0, seed=None):
+    """One interactive practice hand. No stakes or real money."""
+    policy = validate_strategy(policy, tree)
+    if seat not in (0, 1):
+        raise ValueError("seat must be zero or one")
+    rng = np.random.default_rng(seed)
+    state = sample_root(tree.game, rng)
+    print(f"Your card: {RANKS[state.deal[seat]]}")
+    revealed = False
+    while not state.terminal:
+        if tree.game == "leduc" and state.street == 1 and not revealed:
+            print(f"Board: {RANKS[state.deal[2]]}")
+            revealed = True
+        actions = state.actions()
+        if state.player == seat:
+            options = ", ".join(f"{a}: {ACTION_NAMES[a]}" for a in actions)
+            action = input(f"Choose [{options}]: ").strip().lower()
+            if action not in actions:
+                print("Invalid action")
+                continue
+        else:
+            action = choose_action(state, tree, policy, rng)
+            print(f"Bot: {ACTION_NAMES[action]}")
+        state = state.step(action)
+    print(f"Opponent card: {RANKS[state.deal[1-seat]]}")
+    net = state.utility() * (1-2*seat)
+    print(f"Net virtual chips: {net:+g}")
+    return net
