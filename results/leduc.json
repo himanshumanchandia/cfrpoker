@@ -1,0 +1,80 @@
+{
+  "game": "leduc",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rows": [
+    {
+      "algorithm": "cfr",
+      "iterations": 100,
+      "seconds": 0.08636266700000306,
+      "exploitability": 0.1730343119208304,
+      "value_p0": -0.0916114982016676
+    },
+    {
+      "algorithm": "cfr",
+      "iterations": 500,
+      "seconds": 0.4188212440000143,
+      "exploitability": 0.05583653036140129,
+      "value_p0": -0.08977315520078977
+    },
+    {
+      "algorithm": "cfr",
+      "iterations": 1000,
+      "seconds": 0.8299240870001086,
+      "exploitability": 0.03981332604330133,
+      "value_p0": -0.09121177579575235
+    },
+    {
+      "algorithm": "cfr",
+      "iterations": 2000,
+      "seconds": 1.6451764160001403,
+      "exploitability": 0.02785528952344555,
+      "value_p0": -0.08943812700984416
+    },
+    {
+      "algorithm": "cfr",
+      "iterations": 5000,
+      "seconds": 4.162161436000133,
+      "exploitability": 0.015657438616529747,
+      "value_p0": -0.08780343697297191
+    },
+    {
+      "algorithm": "cfr+",
+      "iterations": 100,
+      "seconds": 0.16084557600004246,
+      "exploitability": 0.013415994971464076,
+      "value_p0": -0.08463279890418397
+    },
+    {
+      "algorithm": "cfr+",
+      "iterations": 500,
+      "seconds": 0.7600366590000931,
+      "exploitability": 0.0009082488865370664,
+      "value_p0": -0.08555996710052341
+    },
+    {
+      "algorithm": "cfr+",
+      "iterations": 1000,
+      "seconds": 1.4867415220001021,
+      "exploitability": 0.00024494091882602126,
+      "value_p0": -0.08559348404772972
+    },
+    {
+      "algorithm": "cfr+",
+      "iterations": 2000,
+      "seconds": 2.948702578000166,
+      "exploitability": 8.107619673757699e-05,
+      "value_p0": -0.08560273609413571
+    },
+    {
+      "algorithm": "cfr+",
+      "iterations": 5000,
+      "seconds": 7.380300302000251,
+      "exploitability": 1.3474321208420403e-05,
+      "value_p0": -0.08560602408247506
+    }
+  ],
+  "information_sets": 288,
+  "tree_nodes": 2040
+}

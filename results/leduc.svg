@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="490" viewBox="0 0 820 490">
+<rect width="820" height="490" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="13" fill="#1e293b">
+<text x="410" y="28" text-anchor="middle" font-size="20" font-weight="bold">Leduc poker convergence</text>
+<path d="M105.0 55V400" stroke="#e2e8f0"/>
+<text x="105.0" y="420" text-anchor="middle">10^2</text>
+<path d="M445.0 55V400" stroke="#e2e8f0"/>
+<text x="445.0" y="420" text-anchor="middle">10^3</text>
+<path d="M785.0 55V400" stroke="#e2e8f0"/>
+<text x="785.0" y="420" text-anchor="middle">10^4</text>
+<path d="M105 400.0H785" stroke="#e2e8f0"/>
+<text x="95" y="404.0" text-anchor="end">10^-5</text>
+<path d="M105 331.0H785" stroke="#e2e8f0"/>
+<text x="95" y="335.0" text-anchor="end">10^-4</text>
+<path d="M105 262.0H785" stroke="#e2e8f0"/>
+<text x="95" y="266.0" text-anchor="end">10^-3</text>
+<path d="M105 193.0H785" stroke="#e2e8f0"/>
+<text x="95" y="197.0" text-anchor="end">10^-2</text>
+<path d="M105 124.0H785" stroke="#e2e8f0"/>
+<text x="95" y="128.0" text-anchor="end">10^-1</text>
+<path d="M105 55.0H785" stroke="#e2e8f0"/>
+<text x="95" y="59.0" text-anchor="end">10^0</text>
+<polyline points="105.00,107.57 342.65,141.46 445.00,151.60 547.35,162.30 682.65,179.56" fill="none" stroke="#64748b" stroke-width="3"/>
+<circle cx="105.0" cy="107.56887610941311" r="4" fill="#64748b"/>
+<circle cx="342.6498014742464" cy="141.46262876249347" r="4" fill="#64748b"/>
+<circle cx="445.0" cy="151.59803622717797" r="4" fill="#64748b"/>
+<circle cx="547.3501985257536" cy="162.30137030034194" r="4" fill="#64748b"/>
+<circle cx="682.6498014742464" cy="179.56427047405856" r="4" fill="#64748b"/>
+<path d="M250 465h28" stroke="#64748b" stroke-width="3"/>
+<text x="285" y="469">CFR</text>
+<polyline points="105.00,184.19 342.65,264.88 445.00,304.15 547.35,337.29 682.65,391.06" fill="none" stroke="#087f8c" stroke-width="3"/>
+<circle cx="105.0" cy="184.19402080960396" r="4" fill="#087f8c"/>
+<circle cx="342.6498014742464" cy="264.88386368613067" r="4" fill="#087f8c"/>
+<circle cx="445.0" cy="304.1547673577243" r="4" fill="#087f8c"/>
+<circle cx="547.3501985257536" cy="337.2863576175006" r="4" fill="#087f8c"/>
+<circle cx="682.6498014742464" cy="391.06402416942336" r="4" fill="#087f8c"/>
+<path d="M445 465h28" stroke="#087f8c" stroke-width="3"/>
+<text x="480" y="469">CFR+</text>
+<text x="445" y="442" text-anchor="middle">Iterations (log scale)</text>
+<text x="25" y="230" text-anchor="middle" transform="rotate(-90 25 230)">Exploitability (virtual chips/hand)</text>
+</g></svg>
